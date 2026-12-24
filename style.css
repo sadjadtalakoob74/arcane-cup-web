@@ -842,11 +842,13 @@ body.stick-right #joyGhost { left: auto; right: 12px; }
 
 /* Horizontal World-Map Menu Hub (Kingdom Rush style) */
 #menuOverlay.mapHub {
+  --map-artwork: url('menu_map.jpg?v=3');
   background:
     linear-gradient(to bottom, rgba(10,12,24,.48) 0%, rgba(10,12,24,.02) 22%, rgba(10,12,24,.02) 74%, rgba(10,12,24,.68) 100%),
-    url('menu_map.jpg?v=3') center / cover no-repeat;
+    var(--map-artwork) center / cover no-repeat #10152a;
   padding: 0;
 }
+#menuOverlay.mapHub.map-night { --map-artwork: url('menu_map_night.jpg?v=2'); }
 .menuAmbientCanvas {
   position: absolute;
   inset: 0;

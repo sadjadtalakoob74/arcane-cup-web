@@ -8,8 +8,9 @@
 <title>Arcane Cup — Fantasy Football</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=75">
-  <link id="abrak-ads-css" rel="stylesheet" href="abrak-ads.css?v=22">
+  <link rel="stylesheet" href="style.css?v=78">
+  <link id="abrak-ads-css" rel="stylesheet" href="abrak-ads.css?v=24">
+  <script defer src="menu-clock.js?v=1"></script>
 </head>
 <body class="hoopsOff kitsOff crownOff">
 
@@ -1230,7 +1231,6 @@
       <div class="endRightCol">
         <div class="endMvpCard hidden" id="endMvpCard"></div>
         <div class="matchStats" id="matchStats"></div>
-        <div id="abrakAdEnd" class="abrakAdSlot"></div>
         <div class="menuBtns">
           <button id="btnAgain" class="bigBtn primaryShine" type="button">PLAY AGAIN</button>
           <div class="endShareActions">
@@ -1251,7 +1251,7 @@
       <p class="energyResetLine" id="energyResetText">Daily energy refills in 24h 00m</p>
       <div class="menuBtns">
         <button id="btnEnergyShop" class="bigBtn primaryShine" type="button">GET ENERGY WITH GEMS</button>
-        <button id="btnEnergyAd" class="bigBtn ghost" type="button">SEE ABRAK APP · ENERGY</button>
+        <button id="btnEnergyAd" class="bigBtn ghost" type="button">See Ad and get energy</button>
         <button id="btnEnergyClose" class="bigBtn ghost" type="button">CLOSE</button>
       </div>
     </div>
@@ -1293,17 +1293,17 @@
   </dialog>
 </div>
 <script src="app-version.js?v=3"></script>
-<script src="firebase-bridge.js?v=3"></script>
-<script src="push-prompt.js?v=1"></script>
+<script src="firebase-bridge.js?v=5"></script>
+<script src="push-prompt.js?v=2"></script>
 <script src="vendor/supabase.js?v=1"></script>
 <script src="supabase-config.js?v=1"></script>
 <script src="shared.js?v=25"></script>
 <script src="supabase-sync.js?v=8"></script>
   <script src="multiplayer.js?v=8"></script>
-<script src="supabase-updater.js?v=2"></script>
+<script src="supabase-updater.js?v=3"></script>
 <script src="football/scripts.js?v=2"></script>
-<script src="abrak-ads.js?v=23"></script>
-<script src="abrak-ads-host.js?v=23"></script>
+<script src="abrak-ads.js?v=25"></script>
+<script src="abrak-ads-host.js?v=27"></script>
 <script>
   (window.ArcaneSupabase ? ArcaneSupabase.ready() : Promise.resolve()).finally(function () {
     var files = window.ARCANE_FOOTBALL_SCRIPTS || ['game.js'];
@@ -1312,9 +1312,9 @@
       'football/data.js': 2,
       'football/sim.js': 3,
       'football/render.js': 2,
-      'football/runtime.js': 10,
-      'football/ui.js': 10,
-      'football/ranked.js': 5,
+      'football/runtime.js': 11,
+      'football/ui.js': 12,
+      'football/ranked.js': 6,
       'game.js': 76
     };
     (function next(i) {
