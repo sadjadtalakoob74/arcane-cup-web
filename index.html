@@ -8,11 +8,11 @@
 <title>Arcane Cup — Fantasy Football</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=74">
-  <link id="abrak-ads-css" rel="stylesheet" href="abrak-ads.css?v=15">
+  <link rel="stylesheet" href="style.css?v=75">
+  <link id="abrak-ads-css" rel="stylesheet" href="abrak-ads.css?v=22">
 </head>
 <body class="hoopsOff kitsOff crownOff">
-<!-- Abrak Studio Splash Bumper (shown once per launch, tap to skip) -->
+
 <div id="abrakSplash" role="img" aria-label="Abrak Studio presents" style="position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3A2A6A 0%,#17172F 100%);transition:opacity 420ms cubic-bezier(0,0,0.2,1);cursor:pointer;user-select:none;-webkit-user-select:none;">
   <div id="abrakSplashInner" style="display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(0.94);transition:opacity 650ms cubic-bezier(0,0,0.2,1),transform 650ms cubic-bezier(0,0,0.2,1);">
     <img src="icons/abrak-studio.png" alt="" draggable="false" style="width:min(300px,56vh,62vw);height:min(300px,56vh,62vw);object-fit:contain;pointer-events:none;">
@@ -20,7 +20,7 @@
   </div>
 </div>
 
-<!-- Cinematic Title Screen (follows Abrak Studio bumper, Kingdom Rush style) -->
+
 <div id="titleScreen" role="button" tabindex="0" aria-label="Arcane Cup — Tap to start">
   <div class="titleBg"></div>
   <div class="titleRays"></div>
@@ -39,7 +39,7 @@
   </button>
 </div>
 
-<!-- More Games Portfolio Overlay (Arcane Cup fantasy branding, published apps only) -->
+
 <div id="moreGamesOverlay" class="mgOverlay hidden" role="dialog" aria-modal="true" aria-label="More from Abrak Studio">
   <div class="mgPanel">
     <div class="mgHeader">
@@ -349,7 +349,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-  <!-- Top scoreboard -->
+  
   <div id="hud">
     <div id="scoreboard">
       <div class="team home" id="hudHome">
@@ -377,12 +377,12 @@
     </div>
   </div>
 
-  <!-- Stage badge -->
+  
   <div id="stagePill" class="stagePill hidden">Emerald Pitch</div>
-  <!-- Active spell / stage-event buff badges -->
+  
   <div id="buffBar" class="buffBar hidden"></div>
 
-  <!-- Pre-kickoff 3-2-1 countdown -->
+  
   <div id="kickoffCountdown" class="kickoffCountdown hidden" aria-live="assertive" aria-atomic="true">
     <div class="kcLabel" id="kcLabel">MATCH STARTS IN</div>
     <div class="kcMedallion" id="kcMedallion">
@@ -392,7 +392,7 @@
     </div>
   </div>
 
-  <!-- Interactive First-Time Tutorial HUD -->
+  
   <div id="ftueBackdrop" class="ftueBackdrop hidden" aria-hidden="true"></div>
   <div id="ftueBar" class="ftueBar hidden" role="status" aria-live="polite">
     <div class="ftueHead">
@@ -404,7 +404,7 @@
     <div class="ftueMsg" id="ftueMsg">Drag the stick to sprint into the glowing ring!</div>
   </div>
 
-  <!-- Touch controls -->
+  
   <div id="controls">
     <div id="joyGhost" aria-hidden="true"></div>
     <div id="joyBase"><div id="joyKnob"></div></div>
@@ -435,7 +435,7 @@
     </button>
   </div>
 
-  <!-- Full-Screen Entry Splash -->
+  
   <div id="splashOverlay" class="splashOverlay" role="button" tabindex="0" aria-label="Tap to start Arcane Cup">
     <img class="splashBg" src="splash.jpg" alt="Arcane Cup" draggable="false">
     <div class="splashVignette"></div>
@@ -449,7 +449,7 @@
     </div>
   </div>
 
-  <!-- Main menu (Horizontal World-Map Hub) -->
+  
   <div id="menuOverlay" class="overlay menu mapHub">
     <canvas id="menuAmbientCanvas" class="menuAmbientCanvas" aria-hidden="true"></canvas>
     <div class="menuWrap">
@@ -462,14 +462,14 @@
           </div>
         </div>
 
-        <!-- Wallet & Rank Pills (Top Center) -->
+        
         <div class="hubWallet" id="hubWallet">
           <button type="button" class="walletPill rank" id="hubRankPill">🏆 Online Rank</button>
           <button type="button" class="walletPill energy" id="hubEnergyPill"><img class="walletIco" src="icons/energy_icon.jpg?v=1" alt=""><span id="hubEnergyVal">4/4</span></button>
           <button type="button" class="walletPill gold" id="hubGoldPill">🪙 150</button>
         </div>
 
-        <!-- Compact Career Stats Card (Top Right) -->
+        
         <div class="careerCard" id="careerCard"></div>
       </div>
 
@@ -486,7 +486,7 @@
     </div>
   </div>
 
-  <!-- Arcane Cup Tournament Bracket -->
+  
   <div id="cupOverlay" class="overlay hidden">
     <div class="panel cupPanel">
       <div class="crest" id="cupCrest">🏆</div>
@@ -505,7 +505,7 @@
     </div>
   </div>
 
-  <!-- Match setup (Step-by-Step Team & Stage Selection) -->
+  
   <div id="setupOverlay" class="overlay hidden">
     <div class="panel setupPanel">
       <div class="setupHeader">
@@ -513,7 +513,7 @@
         <button id="btnRandomSetup" class="miniBtn" type="button" title="Randomize Match">🎲 RANDOM</button>
       </div>
 
-      <!-- Step Progress Tabs -->
+      
       <div class="setupSteps" id="setupStepTabs" role="tablist" aria-label="Setup steps">
         <button type="button" class="stepTab on" data-step="0"><span>1</span>Match</button>
         <button type="button" class="stepTab" data-step="1"><span>2</span>Team</button>
@@ -521,7 +521,7 @@
         <button type="button" class="stepTab" data-step="3"><span>4</span>Arena</button>
       </div>
 
-      <!-- Live VS Banner -->
+      
       <div class="vsBanner hidden" id="vsBanner">
         <div class="vsTeam left">
           <div class="vsAvatar" id="vsHomeAvatar"></div>
@@ -540,7 +540,7 @@
         </div>
       </div>
 
-      <!-- STEP 1: Match Rules -->
+      
       <div class="setupStepPane" data-step="0">
         <div class="sportToggle" id="sportToggle" role="tablist" aria-label="Choose sport">
           <button type="button" class="sportBtn on" data-sport="football">
@@ -593,7 +593,7 @@
         </div>
       </div>
 
-      <!-- STEP 2: Your Team -->
+      
       <div class="setupStepPane hidden" data-step="1">
         <div class="stepShowcase homeShowcase" id="stepHomeShowcase"></div>
 
@@ -607,7 +607,7 @@
         </div>
       </div>
 
-      <!-- STEP 3: Opponent -->
+      
       <div class="setupStepPane hidden" data-step="2">
         <div class="stepShowcase vsShowcase" id="stepVsShowcase"></div>
 
@@ -620,7 +620,7 @@
         </div>
       </div>
 
-      <!-- STEP 4: Arena -->
+      
       <div class="setupStepPane hidden" data-step="3">
         <div class="stepShowcase stageShowcase" id="stepStageShowcase"></div>
 
@@ -633,14 +633,14 @@
         </div>
       </div>
 
-      <!-- Step Navigation -->
+      
       <div class="stepNav">
         <button id="btnStepPrev" class="stepNavBtn" type="button">← PREV</button>
         <span class="stepCounter" id="stepCounter">Step 1 of 4</span>
         <button id="btnStepNext" class="stepNavBtn next" type="button">NEXT →</button>
       </div>
 
-      <!-- Persistent Primary Actions (always clickable with defaults) -->
+      
       <div class="setupActions">
         <button id="btnSetupBack" class="bigBtn ghost sm" type="button">BACK</button>
         <button id="btnStartMatch" class="bigBtn primaryShine" type="button">KICK OFF!</button>
@@ -648,7 +648,7 @@
     </div>
   </div>
 
-  <!-- How to play -->
+  
   <div id="howOverlay" class="overlay hidden">
     <div class="panel howPanel">
       <div class="howArtCol">
@@ -673,7 +673,7 @@
     </div>
   </div>
 
-  <!-- Settings -->
+  
   <div id="settingsOverlay" class="overlay hidden">
     <div class="panel settings">
       <div class="setHeader">
@@ -682,10 +682,6 @@
         <button id="btnSettingsInfo" class="setDoneBtn" type="button">INFO</button>
       </div>
       <div class="setRows">
-        <div class="setRow">
-          <span class="setLabel">Language</span>
-          <div class="seg" data-key="language"><button type="button" data-val="en">English</button><button type="button" data-val="fa">فارسی</button></div>
-        </div>
         <div class="setRow">
           <span class="setLabel">Sound</span>
           <div class="seg" data-key="sound"><button type="button" data-val="on">On</button><button type="button" data-val="off">Off</button></div>
@@ -723,7 +719,7 @@
     </div>
   </div>
 
-  <!-- Game Info / Copyright -->
+  
   <div id="infoOverlay" class="overlay hidden">
     <div class="panel settings infoPanel">
       <div class="setHeader">
@@ -743,7 +739,7 @@
     </div>
   </div>
 
-  <!-- Kingdom-Style Fantasy Shop Overlay -->
+  
   <div id="shopOverlay" class="overlay hidden">
     <div class="shopShell">
       <div class="shopTopBar">
@@ -753,7 +749,7 @@
       </div>
 
       <div class="shopTrack">
-        <!-- 1. Featured Bundle Offer Card -->
+        
         <section class="shopOfferBoard">
           <div class="shopBlueRibbon">OFFER</div>
           <div class="shopOfferInner">
@@ -789,7 +785,7 @@
           <button id="btnShopAbrakReward" class="bigBtn ghost" type="button">SEE ABRAK APP · 80 GEMS</button>
         </section>
 
-        <!-- 2. Gem Packs 2x3 Board -->
+        
         <section class="shopGemBoard">
           <div class="shopIronHeader">GEM PACKS</div>
           <div class="gemPackGrid">
@@ -828,7 +824,7 @@
           </div>
         </section>
 
-        <!-- Match Energy gem packs -->
+        
         <section class="shopEnergyBoard">
           <div class="shopIronHeader">MATCH ENERGY</div>
           <p class="shopEnergyHint">Each real match uses 1 energy. Tutorial is free. Daily refill restores up to 4.</p>
@@ -861,7 +857,7 @@
           </div>
         </section>
 
-        <!-- 3. Individual Cosmetic Item Cards -->
+        
         <section class="shopItemCard" data-shopitem="goldenBall">
           <div class="shopIronHeader">GOLDEN BALL</div>
           <div class="shopItemArtWrap">
@@ -910,7 +906,7 @@
     <div id="shopClubKitOptions" class="clubKitOptions" role="group" aria-label="Football club kits"></div>
   </dialog>
 
-  <!-- Arcane Armory & Customization Overlay -->
+  
   <div id="armoryOverlay" class="overlay hidden">
     <div class="panel metaPanel armoryPanel">
       <div class="metaHero">
@@ -930,7 +926,7 @@
     </div>
   </div>
 
-  <!-- Daily Quests, Trophy Road & Achievements Overlay -->
+  
   <div id="questsOverlay" class="overlay hidden">
     <div class="panel metaPanel">
       <div class="metaHero">
@@ -950,7 +946,7 @@
     </div>
   </div>
 
-  <!-- Arena Extra Modes: Arcade Chaos, League Season & Online 1v1 PvP -->
+  
   <div id="modesOverlay" class="overlay hidden">
     <div class="panel metaPanel">
       <div class="metaHero">
@@ -971,7 +967,7 @@
     </div>
   </div>
 
-  <!-- Global & Weekly Leaderboards Overlay -->
+  
   <div id="leaderboardOverlay" class="overlay hidden">
     <div class="panel metaPanel">
       <div class="metaHero">
@@ -998,7 +994,7 @@
     </div>
   </div>
 
-  <!-- Pause -->
+  
   <div id="pauseOverlay" class="overlay hidden">
     <div class="panel">
       <div class="crest">❚❚</div>
@@ -1019,10 +1015,10 @@
     </div>
   </div>
 
-  <!-- Online Multiplayer Status Banner (disconnect / rematch / live indicator) -->
+  
   <div id="mpNetBanner" class="mpNetBanner hidden"></div>
 
-  <!-- Play Mode & Realm Hub Picker Popup -->
+  
   <div id="playModeOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Choose Your Mode">
     <div class="panel playModePanel">
       <div class="pmTopBar">
@@ -1037,7 +1033,7 @@
       </div>
 
       <div class="pmGrid">
-        <!-- Row 1: Core Battle Modes -->
+        
         <button id="btnModeSingle" class="pmCard pmHero single" type="button">
           <img class="pmCardArt" src="ui/mode_single.jpg" alt="Single Player" draggable="false">
           <span class="pmCardGloss" aria-hidden="true"></span>
@@ -1071,7 +1067,7 @@
           </span>
         </button>
 
-        <!-- Row 2: Realm Progression & Gear -->
+        
         <button id="btnQuests" class="pmCard pmSubCard quests" type="button">
           <img class="pmCardArt" src="ui/quests_banner.jpg" alt="Quests" draggable="false">
           <span class="pmCardGloss" aria-hidden="true"></span>
@@ -1120,7 +1116,7 @@
     </form>
   </div>
 
-  <!-- Multiplayer Team Selection Screen (reuses Match Setup visual style) -->
+  
   <div id="mpSetupOverlay" class="overlay hidden">
     <div class="panel setupPanel mpSetupPanel">
       <div class="mpSetupHeader">
@@ -1145,7 +1141,7 @@
     </div>
   </div>
 
-  <!-- Animated Online Matchmaking Search Overlay -->
+  
   <div id="mpSearchOverlay" class="overlay hidden">
     <div class="panel mpSearchPanel">
       <div class="mpRadarStage">
@@ -1177,7 +1173,7 @@
     </div>
   </div>
 
-  <!-- Private Friend Room Overlay (Share Match ID / Enter Friend's ID) -->
+  
   <div id="mpRoomOverlay" class="overlay hidden">
     <div class="panel mpRoomPanel">
       <div class="mpRoomHead">
@@ -1212,7 +1208,7 @@
     </div>
   </div>
 
-  <!-- End screen -->
+  
   <div id="endOverlay" class="overlay hidden">
     <div class="panel endPanel">
       <div class="endHeroCard">
@@ -1260,6 +1256,23 @@
       </div>
     </div>
   </div>
+  <div id="pushOverlay" class="overlay pushOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="pushTitle" aria-describedby="pushBody">
+    <div class="panel pushPanel">
+      <div class="pushCrest" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 8a4 4 0 0 0-4 4v1.6C20.500 15.500 16 22 16 30v10l-5 7v3h42v-3l-5-7V30c0-8-4.500-14.500-12-16.400V12a4 4 0 0 0-4-4z"/><path d="M25 53a7 7 0 0 0 14 0z"/></svg>
+      </div>
+      <img class="pushLogo" src="icons/arcane_cup_logo.png" alt="Arcane Cup" draggable="false">
+      <div class="pushCopy">
+        <h2 class="panelTitle" id="pushTitle"></h2>
+        <p class="sub" id="pushBody"></p>
+        <p class="pushRow"><span aria-hidden="true">⚔</span><span id="pushRow"></span></p>
+      </div>
+      <div class="pushActions">
+        <button id="btnPushLater" class="bigBtn ghost" type="button"></button>
+        <button id="btnPushEnable" class="bigBtn primaryShine" type="button"></button>
+      </div>
+    </div>
+  </div>
   <dialog id="bestGoalDialog" class="bestGoalDialog" aria-labelledby="bestGoalTitle" aria-describedby="bestGoalCaption">
     <header class="bestGoalHeader">
       <div class="bestGoalMeta">
@@ -1280,15 +1293,17 @@
   </dialog>
 </div>
 <script src="app-version.js?v=3"></script>
+<script src="firebase-bridge.js?v=3"></script>
+<script src="push-prompt.js?v=1"></script>
 <script src="vendor/supabase.js?v=1"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="shared.js?v=24"></script>
+<script src="shared.js?v=25"></script>
 <script src="supabase-sync.js?v=8"></script>
   <script src="multiplayer.js?v=8"></script>
-<script src="supabase-updater.js?v=1"></script>
+<script src="supabase-updater.js?v=2"></script>
 <script src="football/scripts.js?v=2"></script>
-<script src="abrak-ads.js?v=15"></script>
-<script src="abrak-ads-host.js?v=18"></script>
+<script src="abrak-ads.js?v=21"></script>
+<script src="abrak-ads-host.js?v=23"></script>
 <script>
   (window.ArcaneSupabase ? ArcaneSupabase.ready() : Promise.resolve()).finally(function () {
     var files = window.ARCANE_FOOTBALL_SCRIPTS || ['game.js'];
@@ -1297,8 +1312,8 @@
       'football/data.js': 2,
       'football/sim.js': 3,
       'football/render.js': 2,
-      'football/runtime.js': 8,
-      'football/ui.js': 9,
+      'football/runtime.js': 10,
+      'football/ui.js': 10,
       'football/ranked.js': 5,
       'game.js': 76
     };

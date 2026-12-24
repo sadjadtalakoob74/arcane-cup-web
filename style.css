@@ -3319,6 +3319,49 @@ body.crownOff [data-shopitem="crownBadge"] { display: none !important; }
   border: 2px solid rgba(224, 184, 97, 0.7);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
 }
+.overlay.pushOverlay { z-index: 45; }
+.pushPanel {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  align-items: center;
+  gap: 6px 18px;
+  width: min(100%, 540px);
+  max-height: 100%;
+  text-align: start;
+}
+.pushCrest {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid #e0b861;
+  background: radial-gradient(circle at 50% 32%, #8a5cf0, #3a2170 70%);
+  box-shadow: 0 0 26px rgba(150, 100, 255, .55), inset 0 2px 0 rgba(255, 240, 190, .4);
+}
+.pushCrest svg { width: 54px; fill: #ffd76e; filter: drop-shadow(0 2px 0 #6b4a12); }
+.pushLogo { grid-column: 1; width: 100%; max-height: 72px; object-fit: contain; }
+.pushCopy { grid-column: 2; grid-row: 1 / span 2; }
+.pushCopy .panelTitle { margin-bottom: 6px; font-size: 20px; }
+.pushCopy .sub { margin-bottom: 10px; line-height: 1.5; }
+.pushRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(224, 184, 97, .45);
+  background: rgba(8, 5, 20, .5);
+  color: #ffe9a8;
+  font-size: 13px;
+  font-weight: 800;
+}
+.pushActions { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 8px; }
+.pushActions .bigBtn { flex: 1; font-size: 14px; }
+.pushActions .primaryShine { flex: 1.7; }
+.pushOverlay:lang(fa) .bigBtn, .pushOverlay:lang(fa) .panelTitle, .pushOverlay:lang(fa) .sub { letter-spacing: 0; }
 .energyPanel .energyResetLine {
   margin: 0 0 12px;
   color: #c8ffe4;

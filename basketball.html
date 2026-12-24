@@ -13,7 +13,7 @@
 <div id="app">
   <canvas id="cv"></canvas>
 
-  <!-- Arcane Cup Unified Scoreboard HUD -->
+  
   <div id="hud">
     <div id="scoreboard">
       <div class="team home">
@@ -47,7 +47,7 @@
     </div>
   </div>
 
-  <!-- Interactive First-Time Onboarding Bar -->
+  
   <div id="ftueBackdrop" class="ftueBackdrop hidden" aria-hidden="true"></div>
   <div id="ftueBar" class="ftueBar hidden" role="status" aria-live="polite">
     <div class="ftueHead">
@@ -59,13 +59,13 @@
     <div class="ftueMsg" id="ftueMsg">Drag the stick to dribble upcourt!</div>
   </div>
 
-  <!-- Shot charge meter -->
+  
   <div id="shotMeterWrap" class="hidden">
     <div id="shotSweetSpot"></div>
     <div id="shotMeterFill"></div>
   </div>
 
-  <!-- Landscape Touch Controls -->
+  
   <div id="controls">
     <button id="btnSettings" type="button" aria-label="Settings">⚙</button>
     <button id="btnPause" type="button" aria-label="Pause">❚❚</button>
@@ -88,7 +88,7 @@
     </button>
   </div>
 
-  <!-- Pause Overlay -->
+  
   <div id="pauseOverlay" class="overlay hidden">
     <div class="panel">
       <div class="titleTag">ARCANE CUP · BASKETBALL</div>
@@ -107,7 +107,7 @@
     </div>
   </div>
 
-  <!-- Settings Overlay -->
+  
   <div id="settingsOverlay" class="overlay hidden">
     <div class="panel settingsPanel">
       <div class="setHeader">
@@ -150,7 +150,7 @@
     </div>
   </div>
 
-  <!-- Results Overlay -->
+  
   <div id="endOverlay" class="overlay hidden">
     <div class="panel endPanel">
       <div class="endHeroCard">
@@ -193,20 +193,20 @@
 </div>
 <script src="vendor/supabase.js?v=1"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="shared.js?v=21"></script>
+<script src="shared.js?v=22"></script>
 <script>
   if (!window.ArcaneShared || window.ArcaneShared.HOOPS_ENABLED !== true) {
     window.location.replace('index.html');
   }
 </script>
-<script src="abrak-ads.js?v=16"></script>
-<script src="abrak-ads-host.js?v=16"></script>
+<script src="abrak-ads.js?v=21"></script>
+<script src="abrak-ads-host.js?v=23"></script>
 <script src="supabase-sync.js?v=7"></script>
 <script>
   (window.ArcaneSupabase ? ArcaneSupabase.ready() : Promise.resolve()).finally(function () {
     if (!window.ArcaneShared || window.ArcaneShared.HOOPS_ENABLED !== true) return;
     var s = document.createElement('script');
-    s.src = 'basketball.js?v=13';
+    s.src = 'basketball.js?v=14';
     document.body.appendChild(s);
   });
 </script>
