@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcane Cup — Barbarian 3D Model Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 35%, #2a1f3d 0%, #100d18 75%);
+    color: #f4efe6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+  #canvas-wrap { position: fixed; inset: 0; }
+  .hud {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: rgba(16, 13, 24, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 14px 16px;
+    backdrop-filter: blur(10px);
+    max-width: 280px;
+    z-index: 10;
+  }
+  .hud h1 { font-size: 16px; letter-spacing: 0.06em; color: #ffb36b; margin-bottom: 4px; }
+  .hud p { font-size: 12px; color: #c7bfd4; line-height: 1.4; margin-bottom: 10px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  select { margin-top: 8px; color-scheme: dark; }
+  button:hover { background: rgba(255, 179, 107, 0.25); }
+  button.active { background: #e8521a; border-color: #ff8c52; }
+  .ref-card {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(16, 13, 24, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+  }
+  .ref-card img { width: 108px; height: auto; display: block; margin: 0 auto 4px; }
+  .ref-card span { font-size: 11px; color: #b9b0c9; }
+  #status { font-size: 11px; color: #9be7a8; margin-top: 8px; }
+  @media (max-width: 760px) {
+    .hud { max-width: 182px; padding: 10px 12px; }
+    .ref-card img { width: 82px; }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud">
+  <h1>BARBARIAN 3D</h1>
+  <p>Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+  <div class="controls">
+    <button id="btnSpin" class="active" type="button">Auto-Spin</button>
+    <button id="btnWire" type="button">Wireframe</button>
+    <button id="btnReset" type="button">Reset View</button>
+  </div>
+  <select id="modelSelect" aria-label="Character model">
+    <option value="barbarian">Barbarian</option>
+    <option value="wizard">Wizard</option>
+    <option value="elf">Elf</option>
+    <option value="necro">Necromancer</option>
+  </select>
+  <div id="status">Loading models/barbarian.glb…</div>
+</div>
+
+<div class="ref-card">
+  <img src="characters/barbarian.png" alt="2D Reference">
+  <span>2D Reference</span>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const wrap = document.getElementById('canvas-wrap');
+const statusEl = document.getElementById('status');
+
+const scene = new THREE.Scene();
+
+const params = new URLSearchParams(location.search);
+const isSpriteMode = params.has('renderSprite');
+const requestedModel = params.get('model');
+const modelPresets = {
+  barbarian: { label: 'Barbarian', version: 'sculpt3', eye: [0.30, 1.15, 3.13], target: [0.055, 0.76, 0.06], outline: '#422819' },
+  wizard: { label: 'Wizard', version: 'sculpt2', eye: [0.14, 1.12, 3.04], target: [0.01, 0.77, 0.04], outline: '#37203c' },
+  elf: { label: 'Elf', version: 'sculpt2', eye: [0.14, 1.13, 3.08], target: [0.025, 0.77, 0.04], outline: '#38331d' },
+  necro: { label: 'Necromancer', version: 'sculpt2', eye: [0.14, 1.18, 3.05], target: [0.05, 0.78, 0.05], outline: '#351b39' },
+};
+const modelName = Object.hasOwn(modelPresets, requestedModel) ? requestedModel : 'barbarian';
+const preset = modelPresets[modelName];
+const modelUrl = `models/${modelName}.glb?v=${preset.version}`;
+document.title = `Arcane Cup — ${preset.label} 3D Model Preview`;
+statusEl.textContent = `Loading ${preset.label}…`;
+if (isSpriteMode) {
+  document.body.style.background = 'transparent';
+  document.querySelector('.hud').style.display = 'none';
+  document.querySelector('.ref-card').style.display = 'none';
+} else {
+  document.querySelector('.hud h1').textContent = preset.label.toUpperCase() + ' 3D';
+  document.querySelector('.ref-card img').src = `characters/${modelName}_2d_backup.png`;
+  const modelSelect = document.querySelector('#modelSelect');
+  modelSelect.value = modelName;
+  modelSelect.addEventListener('change', () => {
+    params.set('model', modelSelect.value);
+    location.search = params;
+  });
+}
+
+const camera = new THREE.PerspectiveCamera(36, isSpriteMode ? 1 : window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(...preset.eye);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: isSpriteMode });
+renderer.setSize(isSpriteMode ? 512 : window.innerWidth, isSpriteMode ? 512 : window.innerHeight);
+renderer.setPixelRatio(isSpriteMode ? 1 : Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.27;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+wrap.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(...preset.target);
+controls.enableDamping = true;
+controls.update();
+
+// Studio 3-point lighting
+scene.add(new THREE.HemisphereLight(0xfff1dc, modelName === 'necro' ? 0x735b7f : 0x84604b, 1.65));
+
+const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.8);
+keyLight.position.set(-2.5, 4.0, 3.0);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+Object.assign(keyLight.shadow.camera, { left: -1.2, right: 1.2, top: 1.8, bottom: -1.2, near: 0.1, far: 8 });
+keyLight.shadow.normalBias = 0.012;
+keyLight.shadow.bias = -0.00015;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xff8a3d, 1.1);
+rimLight.position.set(-2.5, 2.2, -2.5);
+scene.add(rimLight);
+
+const fillLight = new THREE.DirectionalLight(0x88b4ff, 0.6);
+fillLight.position.set(-2.0, 1.2, 2.0);
+scene.add(fillLight);
+
+// Ground pedestal
+const pedestal = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.75, 0.82, 0.08, 32),
+  new THREE.MeshStandardMaterial({ color: 0x241d34, roughness: 0.7, metalness: 0.15 })
+);
+pedestal.position.y = -0.04;
+pedestal.receiveShadow = true;
+if (!isSpriteMode) scene.add(pedestal);
+
+let modelRoot = null;
+let autoSpin = true;
+let wireframe = false;
+
+const loader = new GLTFLoader();
+loader.load(
+  modelUrl,
+  (gltf) => {
+    modelRoot = gltf.scene;
+    let triCount = 0;
+    modelRoot.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        if (obj.geometry.index) triCount += obj.geometry.index.count / 3;
+      }
+    });
+    scene.add(modelRoot);
+    statusEl.textContent = `Loaded · ${Math.round(triCount).toLocaleString()} triangles`;
+    if (isSpriteMode) {
+      autoSpin = false;
+      renderer.render(scene, camera);
+      // Tightly crop transparent margins so the sprite matches the 2D cutout framing
+      const src = renderer.domElement;
+      const tmp = document.createElement('canvas');
+      tmp.width = src.width; tmp.height = src.height;
+      const tctx = tmp.getContext('2d');
+      tctx.drawImage(src, 0, 0);
+      const { data, width, height } = tctx.getImageData(0, 0, tmp.width, tmp.height);
+      let minX = width, minY = height, maxX = 0, maxY = 0;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (data[(y * width + x) * 4 + 3] > 10) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const pad = 6;
+      minX = Math.max(0, minX - pad);
+      minY = Math.max(0, minY - pad);
+      maxX = Math.min(width - 1, maxX + pad);
+      maxY = Math.min(height - 1, maxY + pad);
+      const cw = maxX - minX + 1, ch = maxY - minY + 1;
+      const out = document.createElement('canvas');
+      out.width = cw; out.height = ch;
+      const spriteCtx = out.getContext('2d');
+      // Tint the expanded silhouette so each character stays legible at match size.
+      for (let i = 0; i < 12; i++) {
+        const angle = i * Math.PI / 6;
+        spriteCtx.drawImage(tmp, -minX + 4 * Math.cos(angle), -minY + 4 * Math.sin(angle));
+      }
+      spriteCtx.globalCompositeOperation = 'source-in';
+      spriteCtx.fillStyle = preset.outline;
+      spriteCtx.fillRect(0, 0, cw, ch);
+      spriteCtx.globalCompositeOperation = 'source-over';
+      spriteCtx.drawImage(tmp, -minX, -minY);
+      window.__SPRITE_DATA_URL__ = out.toDataURL('image/png');
+    }
+  },
+  undefined,
+  (err) => {
+    statusEl.style.color = '#ff8a8a';
+    statusEl.textContent = 'Failed to load model: ' + err.message;
+  }
+);
+
+document.getElementById('btnSpin').addEventListener('click', (e) => {
+  autoSpin = !autoSpin;
+  e.target.classList.toggle('active', autoSpin);
+});
+
+document.getElementById('btnWire').addEventListener('click', (e) => {
+  wireframe = !wireframe;
+  e.target.classList.toggle('active', wireframe);
+  if (modelRoot) {
+    modelRoot.traverse((obj) => {
+      if (obj.isMesh && obj.material) obj.material.wireframe = wireframe;
+    });
+  }
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  camera.position.set(...preset.eye);
+  controls.target.set(...preset.target);
+  if (modelRoot) modelRoot.rotation.y = 0;
+  controls.update();
+});
+
+window.addEventListener('resize', () => {
+  if (isSpriteMode) return;
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function animate() {
+  if (!isSpriteMode) requestAnimationFrame(animate);
+  if (autoSpin && modelRoot) modelRoot.rotation.y += 0.008;
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

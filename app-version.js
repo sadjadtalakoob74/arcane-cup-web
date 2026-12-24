@@ -1,0 +1,1 @@
+window.ARCANE_APP_VERSION = '1.0.27';

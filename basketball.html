@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<title>Arcane Cup — Fantasy Basketball</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="basketball.css?v=2">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <!-- Arcane Cup Unified Scoreboard HUD -->
+  <div id="hud">
+    <div id="scoreboard">
+      <div class="team home">
+        <div class="portrait" id="portraitHome"></div>
+        <div class="info">
+          <div class="name" id="nameHome">WIZARDS</div>
+          <div class="bar"><i id="barHome"></i></div>
+        </div>
+      </div>
+
+      <div class="center">
+        <div id="score">0 - 0</div>
+        <div class="clockRow">
+          <span id="clock">2:00</span>
+          <span id="shotClock">20</span>
+        </div>
+      </div>
+
+      <div class="team away">
+        <div class="info right">
+          <div class="name" id="nameAway">NECROMANCERS</div>
+          <div class="bar"><i id="barAway"></i></div>
+        </div>
+        <div class="portrait" id="portraitAway"></div>
+      </div>
+    </div>
+
+    <div class="hudPills">
+      <span class="pill" id="stagePill">Emerald Pitch</span>
+      <span class="pill" id="bannerPill">JUMP BALL!</span>
+    </div>
+  </div>
+
+  <!-- Interactive First-Time Onboarding Bar -->
+  <div id="ftueBackdrop" class="ftueBackdrop hidden" aria-hidden="true"></div>
+  <div id="ftueBar" class="ftueBar hidden" role="status" aria-live="polite">
+    <div class="ftueHead">
+      <span class="ftueBadge">TRAINING</span>
+      <div class="ftueDots" id="ftueDots"><i></i><i></i><i></i><i></i><i></i></div>
+      <button id="btnFtueSkip" class="ftueSkipBtn" type="button">SKIP</button>
+    </div>
+    <div class="ftueTitle" id="ftueTitle">DRIBBLE &amp; MOVE</div>
+    <div class="ftueMsg" id="ftueMsg">Drag the stick to dribble upcourt!</div>
+  </div>
+
+  <!-- Shot charge meter -->
+  <div id="shotMeterWrap" class="hidden">
+    <div id="shotSweetSpot"></div>
+    <div id="shotMeterFill"></div>
+  </div>
+
+  <!-- Landscape Touch Controls -->
+  <div id="controls">
+    <button id="btnSettings" type="button" aria-label="Settings">⚙</button>
+    <button id="btnPause" type="button" aria-label="Pause">❚❚</button>
+    <div id="joyBase"><div id="joyKnob"></div></div>
+
+    <button id="btnSwitch" class="act-btn" type="button" aria-label="Switch teammate">
+      <span>⇄</span>
+    </button>
+    <button id="btnShoot" class="act-btn" type="button">
+      <span id="lblShoot">SHOOT</span><small id="subShoot">HOLD</small>
+    </button>
+    <button id="btnPass" class="act-btn" type="button">
+      <span id="lblPass">PASS</span><small id="subPass">TAP</small>
+    </button>
+    <button id="btnDrive" class="act-btn" type="button">
+      <span id="lblDrive">DRIVE</span><small id="subDrive">HOLD</small>
+    </button>
+    <button id="btnSkill" class="act-btn" type="button">
+      <span>POWER</span><small id="subSkill">0%</small>
+    </button>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="panel">
+      <div class="titleTag">ARCANE CUP · BASKETBALL</div>
+      <h1>PAUSED</h1>
+      <div class="overlayScoreline">
+        <div class="scorePortrait" id="pauseHomePortrait"></div>
+        <p class="sub" id="pauseScoreText">Wizards 0 - 0 Necromancers</p>
+        <div class="scorePortrait" id="pauseAwayPortrait"></div>
+      </div>
+      <button id="btnResume" class="bigBtn" type="button">RESUME</button>
+      <div class="btnRow">
+        <button id="btnRestart" class="bigBtn ghost" type="button">RESTART</button>
+        <button id="btnPauseSetup" class="bigBtn ghost" type="button">CHANGE TEAM / STAGE</button>
+      </div>
+      <button id="btnPauseMenu" class="bigBtn ghost" type="button">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- Settings Overlay -->
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="panel settingsPanel">
+      <div class="setHeader">
+        <button id="btnSettingsBack" class="setBackBtn" type="button">← BACK</button>
+        <h1>SETTINGS</h1>
+        <button id="btnSettingsDone" class="setDoneBtn" type="button">DONE</button>
+      </div>
+      <div class="setRows">
+        <div class="setRow">
+          <span class="setLabel">Difficulty</span>
+          <div class="seg" data-key="difficulty">
+            <button type="button" data-val="easy">Easy</button>
+            <button type="button" data-val="normal">Normal</button>
+            <button type="button" data-val="hard">Hard</button>
+          </div>
+        </div>
+        <div class="setRow">
+          <span class="setLabel">Character / Team</span>
+          <div class="seg segWrap" data-key="homeTeam" id="setHomeTeamSeg"></div>
+        </div>
+        <div class="setRow">
+          <span class="setLabel">Stage / Arena</span>
+          <div class="seg segWrap" data-key="stage" id="setStageSeg"></div>
+        </div>
+        <div class="setRow">
+          <span class="setLabel">Sound</span>
+          <div class="seg" data-key="sound">
+            <button type="button" data-val="on">On</button>
+            <button type="button" data-val="off">Off</button>
+          </div>
+        </div>
+        <div class="setRow">
+          <span class="setLabel">Music</span>
+          <div class="seg" data-key="music">
+            <button type="button" data-val="on">On</button>
+            <button type="button" data-val="off">Off</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Overlay -->
+  <div id="endOverlay" class="overlay hidden">
+    <div class="panel endPanel">
+      <div class="endHeroCard">
+        <img id="endVictoryImg" class="endVictoryImg" src="victory/wizards.jpg" alt="Champion Victory" draggable="false">
+        <div class="endHeroOverlay">
+          <div class="titleTag" id="endTag">FINAL BUZZER</div>
+          <h1 id="endTitle">VICTORY!</h1>
+          <div class="overlayScoreline">
+            <div class="scorePortrait" id="endHomePortrait"></div>
+            <div id="endScore">0 - 0</div>
+            <div class="scorePortrait" id="endAwayPortrait"></div>
+          </div>
+          <p class="sub" id="endSub">Wizards vs Necromancers</p>
+        </div>
+      </div>
+      <div class="endRightCol">
+        <table class="boxScore">
+          <thead>
+            <tr><th>PLAYER</th><th>PTS</th><th>3PM</th><th>STL</th><th>BLK</th><th>REB</th></tr>
+          </thead>
+          <tbody id="boxBody"></tbody>
+        </table>
+        <button id="btnPlayAgain" class="bigBtn" type="button">PLAY AGAIN</button>
+        <div class="btnRow">
+          <button id="btnEndSetup" class="bigBtn ghost" type="button">CHANGE TEAM / STAGE</button>
+          <button id="btnEndMenu" class="bigBtn ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="energyOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="energyTitle">
+    <div class="panel">
+      <img src="shop/energy_empty.jpg?v=1" alt="" draggable="false" style="width:88px;height:88px;object-fit:cover;border-radius:16px;margin:0 auto 8px;display:block;">
+      <h1 id="energyTitle">OUT OF ENERGY</h1>
+      <p class="sub">You need 1 energy to start a match. Return to the hub to refill with gems or wait for the daily reset.</p>
+      <button id="btnEnergyHub" class="bigBtn" type="button">BACK TO HUB</button>
+    </div>
+  </div>
+</div>
+<script src="vendor/supabase.js?v=1"></script>
+<script src="supabase-config.js?v=1"></script>
+<script src="shared.js?v=21"></script>
+<script>
+  if (!window.ArcaneShared || window.ArcaneShared.HOOPS_ENABLED !== true) {
+    window.location.replace('index.html');
+  }
+</script>
+<script src="abrak-ads.js?v=16"></script>
+<script src="abrak-ads-host.js?v=16"></script>
+<script src="supabase-sync.js?v=7"></script>
+<script>
+  (window.ArcaneSupabase ? ArcaneSupabase.ready() : Promise.resolve()).finally(function () {
+    if (!window.ArcaneShared || window.ArcaneShared.HOOPS_ENABLED !== true) return;
+    var s = document.createElement('script');
+    s.src = 'basketball.js?v=13';
+    document.body.appendChild(s);
+  });
+</script>
+</body>
+</html>
